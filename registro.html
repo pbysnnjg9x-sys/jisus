@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro · Luixiel Auto Detailing</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #111;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(90deg, #ff6600, #ff8533);
+      padding: 15px 20px;
+      display: flex;
+      justify-content: center;
+    }
+    header a { text-decoration: none; }
+    .logo-img {
+      height: 80px;
+      width: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(255,102,0,0.5);
+    }
+    .page-wrap {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    .auth-card {
+      background-color: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 14px;
+      padding: 40px 35px;
+      width: 100%;
+      max-width: 420px;
+    }
+    .auth-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .acento-line {
+      width: 50px;
+      height: 3px;
+      background: #ff6600;
+      border-radius: 2px;
+      margin: 0 auto 28px;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      color: #aaa;
+      margin-bottom: 6px;
+    }
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      background: #2a2a2a;
+      border: 1px solid #444;
+      border-radius: 7px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .input-wrap:focus-within { border-color: #ff6600; }
+    .input-icon { padding: 0 12px; color: #888; font-size: 1rem; }
+    .input-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 11px 10px 11px 0;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    .input-wrap input::placeholder { color: #555; }
+    .toggle-pass {
+      background: transparent;
+      border: none;
+      padding: 0 12px;
+      color: #888;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .toggle-pass:hover { color: #ff6600; }
+    .pass-hint {
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: -12px;
+      margin-bottom: 18px;
+    }
+    .alert-danger {
+      background: rgba(220,53,69,0.15);
+      border: 1px solid rgba(220,53,69,0.4);
+      color: #ff6b6b;
+      padding: 10px 14px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+    .alert-success {
+      background: rgba(40,167,69,0.15);
+      border: 1px solid rgba(40,167,69,0.4);
+      color: #6bcb77;
+      padding: 10px 14px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+    .btn-main {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: #ff6600;
+      color: #111;
+      border: none;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .btn-main:hover { background: #ff8533; }
+    .auth-footer {
+      text-align: center;
+      margin-top: 20px;
+      color: #666;
+      font-size: 0.9rem;
+    }
+    .auth-link { color: #ff6600; text-decoration: none; font-weight: 600; }
+    .auth-link:hover { text-decoration: underline; }
+    footer {
+      background-color: #ff6600;
+      text-align: center;
+      padding: 15px;
+      color: #111;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html">
+      <img src="luixiel.jpg" alt="Luixiel Auto Detailing" class="logo-img">
+    </a>
+  </header>
+
+  <div class="page-wrap">
+    <div class="auth-card">
+      <h1 class="auth-title">Crear Cuenta</h1>
+      <div class="acento-line"></div>
+
+      <?php if ($exito): ?>
+        <div class="alert-success">
+          ✔ <?= htmlspecialchars($exito) ?>
+          — <a href="login.php" class="auth-link">Inicia sesión aquí</a>
+        </div>
+      <?php endif; ?>
+
+      <form method="POST" novalidate>
+
+        <label class="form-label">Nombre completo</label>
+        <div class="input-wrap">
+          <span class="input-icon">👤</span>
+          <input
+            type="text"
+            name="nombre"
+            placeholder="Ej: Juan Pérez"
+            value="<?= htmlspecialchars($_POST['nombre'] ?? '') ?>"
+            required
+            autocomplete="name">
+        </div>
+
+        <label class="form-label">Correo electrónico</label>
+        <div class="input-wrap">
+          <span class="input-icon">✉</span>
+          <input
+            type="email"
+            name="correo"
+            placeholder="fulano@gmail.com"
+            value="<?= htmlspecialchars($_POST['correo'] ?? '') ?>"
+            required
+            autocomplete="email">
+        </div>
+
+        <label class="form-label">Contraseña</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input
+            type="password"
+            id="p1"
+            name="contrasena"
+            placeholder="••••••••"
+            required
+            autocomplete="new-password">
+          <button type="button" class="toggle-pass" onclick="togglePass('p1', this)" aria-label="Mostrar contraseña">👁</button>
+        </div>
+        <p class="pass-hint">ℹ Mínimo 6 caracteres.</p>
+
+        <label class="form-label">Confirmar contraseña</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input
+            type="password"
+            id="p2"
+            name="confirmar_contrasena"
+            placeholder="••••••••"
+            required
+            autocomplete="new-password">
+          <button type="button" class="toggle-pass" onclick="togglePass('p2', this)" aria-label="Mostrar contraseña">👁</button>
+        </div>
+
+        <?php if ($error): ?>
+          <div class="alert-danger">⚠ <?= htmlspecialchars($error) ?></div>
+        <?php endif; ?>
+
+        <button type="submit" class="btn-main">Registrarse</button>
+      </form>
+
+      <p class="auth-footer">
+        ¿Ya tienes cuenta? <a href="login.php" class="auth-link">Inicia sesión</a>
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Luixiel Auto Detailing · Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    function togglePass(id, btn) {
+      const input = document.getElementById(id);
+      const esPassword = input.type === 'password';
+      input.type = esPassword ? 'text' : 'password';
+      btn.textContent = esPassword ? '🙈' : '👁';
+    }
+  </script>
+</body>
+</html>
